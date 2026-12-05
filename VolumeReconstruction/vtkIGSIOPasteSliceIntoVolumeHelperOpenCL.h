@@ -61,6 +61,15 @@ POSSIBILITY OF SUCH DAMAGES.
 
 #ifdef __APPLE__
 #include <OpenCL/cl.hpp>
+#elif __has_include(<CL/opencl.hpp>)
+// cl.hpp is no longer shipped by Khronos OpenCL-CLHPP; opencl.hpp replaces it.
+#define CL_HPP_MINIMUM_OPENCL_VERSION 120
+#define CL_HPP_TARGET_OPENCL_VERSION 120
+#include <CL/opencl.hpp>
+#elif __has_include(<CL/cl2.hpp>)
+#define CL_HPP_MINIMUM_OPENCL_VERSION 120
+#define CL_HPP_TARGET_OPENCL_VERSION 120
+#include <CL/cl2.hpp>
 #else
 #include <CL/cl.hpp>
 #endif
